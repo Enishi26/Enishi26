@@ -1,16 +1,54 @@
-## Hi there 👋
+# 縁屋（えにしや）｜業務をAIで巻き取る人
 
-<!--
-**Enishi26/Enishi26** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+聞き取り → 設計 → 実装 → 本番のお守り（保守）まで、**一人で一気通貫**で請け負っています。
+生成AI（Claude Code / Dify）と自動化基盤（n8n / Google Apps Script）で、現場に残った手作業を仕組みに置き換えるのが仕事です。
 
-Here are some ideas to get you started:
+| | |
+| --- | --- |
+| 本番で動かしている自動化 | **n8n 36本**（うち稼働中 31本） |
+| Google Apps Script | 累計 **6,032行** |
+| 有償の納品 | 不動産会社さまの査定自動化（**有償で受注**・2026年8月納品） |
+| クラウドワークス | 評価 **5.0**（13件） |
+| 日常の開発 | Claude Code ／ Codex |
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+## 制作物（3つ）
+
+### 1. [執事ニロ｜ネイルサロン予約まるごと自動化](https://github.com/Enishi26/shitsuji-niro-portfolio) ← まずはここ
+
+LINEで予約・キャンセルが完結し、空き枠が自動で出て、毎朝その日の予約が店に届く仕組み。
+**2026年4月から本番で稼働中**（月およそ30件）。自分で借りたサーバーで動かし、**異常を見つけたら自動で立て直す見張り役**まで組み込んであります。
+
+> 見られるもの：健康チェックと自動復旧のシェルスクリプト実物／誤報を防ぐ判定（連続検知・通知の間引き・復旧通知）／暴走を防ぐ上限と自動停止／鍵を直書きしない設計
+
+### 2. [保険見積もりの下ごしらえAI（Dify）](https://github.com/Enishi26/dify-hoken-shitagoshirae)
+
+バラバラの文章で届く問い合わせから、見積もりに必要な項目だけを抜き出して整えるワークフロー。
+
+> 見られるもの：**そのまま動くワークフロー定義（.yml）**／書いていない項目を推測で埋めさせない指示／出力の形を固定して次の処理へ渡す設計
+
+### 3. [不動産の物件査定を自動化（Google Apps Script）](https://github.com/Enishi26/fudosan-satei-portfolio)
+
+物件データを投げ込むと**189項目**を自動で抜き出し、国土交通省の不動産情報ライブラリのAPIで相場を差し込み、査定レポート1枚まで作ります。**不動産会社さまから有償で受注**し、聞き取りから納品まで一人で担当しました。
+
+> 見られるもの：並び順が変わっても壊れない抜き出し方／実行時間の上限をまたぐ中断・再開／**自動テスト486件**（全合格）の内訳
+
+---
+
+> 3つとも、お客様の業務資産（コード本体・顧客情報・接続先）を外した **見本版** です。
+> 実物のコードと実データは契約上お出しできないため、**設計の考え方と、公開できる部分の実装**を載せています。
+
+---
+
+## 使っているもの
+
+- **自動化基盤**：n8n ／ Google Apps Script ／ Python（サーバー常駐）
+- **生成AI**：Claude Code ／ Codex ／ Dify ／ 各種API連携
+- **つなぎ先**：LINE Messaging API・LIFF ／ Google カレンダー・ドライブ ／ 国土交通省 不動産情報ライブラリ ／ Chatwork ／ Telegram
+- **運用**：Linux ／ Docker ／ cron ／ 自動監視 ／ Cloudflare
+
+## 前職
+
+人材派遣会社で8年（法人営業 → 部門長 → 関西支店長）。
+**ITが得意でない現場の方から困りごとを聞き出して、仕組みに落とす**ところが持ち場です。
